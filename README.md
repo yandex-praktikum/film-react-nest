@@ -29,8 +29,20 @@ MongoDB должна быть установлена и запущена.
 
 `npm start:debug`
 
-Для проверки отправьте тестовый запрос с помощью Postman или `curl`.
+Для проверки запустите API-сценарии ниже.
 
 
 
 
+
+## Проверка API
+
+Запустите backend и тестовую базу, затем в отдельной папке выполните:
+
+```bash
+git clone https://git.sourcecraft.dev/practicum/tests-back-to-the-film.git
+cd tests-back-to-the-film
+BASE_URL=http://localhost:3000/api/afisha/ bash api/run.sh
+```
+
+Нужен Node.js 18 или новее. Проверки изменяют данные: используйте отдельную тестовую базу. Результаты выводятся в консоль и `api/test-results/results.json`.
