@@ -1,4 +1,4 @@
-name: Tests 14 sprint
+name: FILM! sprint 15
 
 on:
   push:
@@ -15,26 +15,26 @@ jobs:
     steps:
     - name: Set up GitHub Actions
       uses: actions/checkout@v4
-    - name: Use Node.js 18.x
+    - name: Use Node.js 22
       uses: actions/setup-node@v4
       with:
-        node-version: 18.x
+        node-version: '22.23.5'
     - name: Get testing lib
-      run: set -eu && git clone --depth 1 $REP_TESTS $DIR_TESTS
+      run: git clone --branch sprint-15-mongo-v1 --depth 1 "$REP_TESTS" "$DIR_TESTS" && git -C "$DIR_TESTS" log -1 --oneline
     - name: Run tests
-      run: bash $DIR_TESTS/bin/backend.sh
+      run: bash "$DIR_TESTS/bin/backend.sh"
   test_endpoints:
     runs-on: ubuntu-latest
     steps:
     - name: Set up GitHub Actions
       uses: actions/checkout@v4
-    - name: Use Node.js 18.x
+    - name: Use Node.js 22
       uses: actions/setup-node@v4
       with:
-        node-version: 18.x
+        node-version: '22.23.5'
     - name: Get testing lib
-      run: set -eu && git clone --depth 1 $REP_TESTS $DIR_TESTS
+      run: git clone --branch sprint-15-mongo-v1 --depth 1 "$REP_TESTS" "$DIR_TESTS" && git -C "$DIR_TESTS" log -1 --oneline
     - name: Start project
-      run: bash $DIR_TESTS/bin/start_project.sh
+      run: bash "$DIR_TESTS/bin/start_project.sh"
     - name: Run tests
-      run: bash $DIR_TESTS/bin/endpoints.sh
+      run: bash "$DIR_TESTS/bin/endpoints.sh"
