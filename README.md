@@ -40,7 +40,7 @@ MongoDB должна быть установлена и запущена.
 Запустите backend и тестовую базу, затем в отдельной папке выполните:
 
 ```bash
-git clone --branch sprint-15-mongo --depth 1 https://git.sourcecraft.dev/practicum/tests-back-to-the-film.git
+git clone --branch sprint-15-mongo-v1 --depth 1 https://git.sourcecraft.dev/practicum/tests-back-to-the-film.git
 cd tests-back-to-the-film
 BASE_URL=http://localhost:3000/api/afisha/ bash api/run.sh
 ```
